@@ -3,11 +3,13 @@
 #================================================================
 
 # Project and case definition
-PROJECT	          = GYRE4
-CASE              = GYRE4
-RUNFILE 	        = runtracmass
+PROJECT	          = Bickley
+CASE              = Bickley
+RUNFILE 	  = runtracmass
 ARCH              = x86_64
 NETCDFLIBS        = automatic-44
+# ARCH              = conda
+# NETCDFLIBS        = conda
 #================================================================
 
 # Possible architectures:

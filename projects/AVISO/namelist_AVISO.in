@@ -33,7 +33,8 @@
                                            ! if ncgcm_unit = 5, then ngcm_step = 3 means 3 months
      ngcm_unit      = 4,                   ! units of ngcm
                                            !
-     iter           = 24,                  ! number of subcycles between time levels                                                             ! stopped
+     iter           = 24,                  ! number of subcycles between time levels
+                                           ! stopped
 /
 
 &INIT_START_DATE
@@ -101,7 +102,7 @@
      	! when seedtype = 1
       ist1           = 135,				    ! seed in box in range i = [ist1,ist2]
       ist2           = 135,				    ! 	       	      	   j = [jst1,jst2]
-      jst1           = 250,				    ! 			               k = [kst1,kst2]
+      jst1           = 250,				    !                      k = [kst1,kst2]
       jst2           = 250,
       kst1           = 1,
       kst2           = 1,

@@ -6,46 +6,48 @@
         zeroindx = .TRUE.
 
         ! Describe filenames
-        physDataDir    = '/home/martin/Lagrangian-fluid-simulation-for-Android/simulation/data/modified_netcdf/',                            ! directory of physical data (u,v,T,S,MLD,etc)
-        physPrefixForm = 'hydrodynamic_',
-        dateformat     = 'DDMMYYYY'
-        ! tGridName      = 'T',                           ! name of Tgrid, e.g. grid_T
-        uGridName      = 'U',                           ! name of Ugrid
-        vGridName      = 'V',                           ! name of Vgrid                                 ! suffix of files, e.g. ".nc"
-        ! wGridName      = 'W',                           ! name of Wgrid
-
-        fileSuffix     = '.nc',
+        ! directory of physical data (u,v,T,S,MLD,etc)
+        physDataDir    = '/projects/svcg-vis-data/hydrodynamics/BickleyJet/half-daily/',
+        physPrefixForm = 'field',
+        dateformat     = 'YYYYMMDD',
+        uGridName      = 'U',                    ! name of Ugrid
+        vGridName      = 'V',                    ! name of Vgrid
+        ! wGridName      = 'W',                  ! name of Wgrid
+        ! sGridName      = 'S',                  ! name of Sgrid, e.g. grid_S
+        ! tGridName      = 'T',                  ! name of Tgrid, e.g. grid_T
+        fileSuffix     = '.nc',                  ! suffix of files, e.g. ".nc"
 
         ! Describe variable names
-        ueul_name      = 'u',                    ! name of resolved zonal velocity
-        veul_name      = 'v',                    ! ---- " -------   meridional
-        ! w_name         = 'w'
+        ueul_name      = 'U',                    ! name of resolved zonal velocity
+        veul_name      = 'V',                    ! ---- " -------   meridional
+        ! w_name         = 'W'
 /
 
 &INIT_GRID_SIZE
-     	! Size of global grid
-     	imt            = 539,                             ! number of global i points
-     	jmt            = 269,                             ! number of global j points
-     	km             = 28,                              ! number of global k points
+        ! Size of global grid
+        imt            = 480,                    ! number of global i points
+        jmt            = 480,                    ! number of global j points
+        km             = 1,                      ! number of global k points
 
-      iperio  = 1                                       ! zonal periodic
-      jperio  = 1                                       ! meridional boundary conditions
+        ! Boundary Conditions
+        iperio  = 1                              ! zonal periodic
+        jperio  = 0                              ! meridional periodic
 
-      ! topoDataDir    = '',                              ! directory of grid data
+        ! topoDataDir    = '',                   ! directory of grid data
 
-      ! hgridFile      = 'mesh_hgr.nc'                    ! file with dx, dy etc
-      ! dy_name        = 'e2t'                            ! name of dy at T point
-      ! dyu_name       = 'e2u'                            !         dy at U point
-      ! dx_name        = 'e1t'                            ! name of dx at T point
-      ! dxv_name       = 'e1v'                            !         dx at V point
+        ! hgridFile      = 'mesh_hgr.nc'         ! file with dx, dy etc
+        ! dy_name        = 'e2t'                 ! name of dy at T point
+        ! dyu_name       = 'e2u'                 !         dy at U point
+        ! dx_name        = 'e1t'                 ! name of dx at T point
+        ! dxv_name       = 'e1v'                 !         dx at V point
 
-      ! zgridFile      = 'mesh_zgr.nc'                    ! file with dz etc.
-      ! dzt_name    = 'e3t'                               ! name of 3D dz at T point
-      ! dzu_name    = 'e3u'                               ! --- " ---  dz at U point
-      ! dzv_name    = 'e3v'                               ! --- " ---  dz at V point
+        ! zgridFile      = 'mesh_zgr.nc'         ! file with dz etc.
+        ! dzt_name    = 'e3t'                    ! name of 3D dz at T point
+        ! dzu_name    = 'e3u'                    ! --- " ---  dz at U point
+        ! dzv_name    = 'e3v'                    ! --- " ---  dz at V point
 
-      ! bathyFile      = 'bathy_level.nc'                 ! file with bathymetry in model levels
-      ! kmt_name       = 'Bathy_level'                    ! name of bathymetry in model levels
+        ! bathyFile      = 'bathy_level.nc'      ! file with bathymetry in model levels
+        ! kmt_name       = 'Bathy_level'         ! name of bathymetry in model levels
 
 /
 
@@ -53,36 +55,39 @@
 /
 
 &INIT_GRID_TIME
-     ngcm_step      = 1,                                ! time between two time levels
-                                                        ! if ncgcm_unit = 5, then ngcm_step = 3 means 3 months
-     ngcm_unit      = 4,                                ! units of ngcm
-                                                        !
-     iter           = 100,                              ! number of subcycles between time levels                                                             ! stopped
+     ! As a result, the time level is denominated in minutes (2), 
+     ! each timestep covers 8784 minutes (8784 => 146.4 days), 
+     ! with compute iterations each minute, i.e. 720 steps within 12 hours
+     ngcm_step      = 8784,                               ! time between two time levels
+                                                          ! if ncgcm_unit = 5, then ngcm_step = 3 means 3 months
+     ngcm_unit      = 2,                                  ! units of ngcm
+                                                          !
+     iter           = 8784,                                ! number of subcycles between time levels stopped
 /
 
 &INIT_START_DATE
-     startsec       = 0,                                ! start time
+     startsec       = 0,                                  ! start time
      startmin       = 0,
      starthour      = 0,
-     startday       = 1,                                ! start date
+     startday       = 1,                                  ! start date
      startmon       = 1,
      startyear      = 2000,
-     noleap         = .FALSE.,                          ! don't use leap years?
-     mon30day       = .true.
+     noleap         = .TRUE.,                             ! don't use leap years?
+     mon30day       = .TRUE.
 /
 
 &INIT_RUN_TIME
      ! Loop run
-     loopYears      = .TRUE.,				   ! make a time loop to run
-     		      					               ! e.g. 1000 years using only 100 years of data
-     loopStartYear  = 2000,				     ! year to start loop from
-     loopEndYear    = 2001,				     ! last year of loop
+     loopYears      = .TRUE.,                             ! make a time loop to run
+                                                          ! e.g. 1000 years using only 100 years of data
+     loopStartYear  = 2000,                               ! year to start loop from
+     loopEndYear    = 2000,                               ! last year of loop
 
      ! Verbose
      log_level    = 0
 
      ! Information of run time
-     intrun         = 25             ! number of time steps for run
+     intrun         = 60                                 ! number of time steps for run
 /
 
 &INIT_WRITE_TRAJ
@@ -92,8 +97,7 @@
                            ! 4 = write all the time steps
                            ! 5 = write only start and end positions
 
-
-     outDataDir    = '',
+     outDataDir    = 'Bickley_output',
      outDataFile   = '',
 
      timeformat    = 0     ! Format of the time array
@@ -101,52 +105,52 @@
 /
 
 &INIT_SEEDING
-      nff            = 1,          ! = 1 run forward trajectories
-          		      					     ! = -1 run backwards
-      isec           = 1,				   ! = 1 start on zonal cell wall
-          		      					     ! = 2 start on meridional cell wall
-     							                 ! = 3 start on vertical wall
-      idir           = 1, 				 ! = 1 start only when flux > 0
-          		      					     ! = -1      only when flux < 0
-     	nqua           = 1,					 ! number of trajectories can be set by
-     														   ! = 1 constant number of particles in all seeding cells
-     														   !     set by partQuant (particles / gridcell)
-     														   ! = 2 Each particle reflects mass transport at seeding.
-     														   !     set by partQuant (m3/s or kg/s per particle)
-     														   ! = 3 Each particle reflects air/water mass/volume at seeding.
-     														   !     set by partQuant in m3 or kg per particle
+      nff            = 1,                                 ! = 1 run forward trajectories
+                                                          ! = -1 run backwards
+      isec           = 1,                                 ! = 1 start on zonal cell wall
+                                                          ! = 2 start on meridional cell wall
+                                                          ! = 3 start on vertical wall
+      idir           = 1,                                 ! = 1 start only when flux > 0
+                                                          ! = -1      only when flux < 0
+      nqua           = 1,                                 ! number of trajectories can be set by
+                                                          ! = 1 constant number of particles in all seeding cells
+                                                          !     set by partQuant (particles / gridcell)
+                                                          ! = 2 Each particle reflects mass transport at seeding.
+                                                          !     set by partQuant (m3/s or kg/s per particle)
+                                                          ! = 3 Each particle reflects air/water mass/volume at seeding.        
+                                                          !     set by partQuant in m3 or kg per particle
 
-      partquant      = 3000,          ! particles/gridcell or m3s-1/particle or m3/particle
-      loneparticle   = 0, 				 ! start only one trajectory for debugging
-      seedtype       = 1,				   ! = 1 seed using ist,jst,kst (below)
-          		      					     ! = 2 seed using file with start positions
+      partquant      = 1000,                              ! particles/gridcell or m3s-1/particle or m3/particle
+      loneparticle   = 0,                                 ! start only one trajectory for debugging
+      seedtype       = 1,                                 ! = 1 seed using ist,jst,kst (below)
+                                                          ! = 2 seed using file with start positions
 
-     	! when seedtype = 1
-      ist1           =250,
-      ist2           =250,
-      jst1           =150,
-      jst2           =150,
-      kst1           =12,
-      kst2           =12,
+      ! when seedtype = 1
+      ist1           =479,
+      ist2           =479,
+      jst1           =120,
+      jst2           =360,
+      kst1           =1,
+      kst2           =1,
       ! when seedtype = 2
-      seeddir        = '',				     ! directory for seed files
-      seedfile       = '',				     ! name of seed file
+      seeddir        = '',                                ! directory for seed files
+      seedfile       = '',                                ! name of seed file
 
 
 
-      seedtime       =  1,				     ! = 1 seed only for specific times
-                                       ! = 2 seed using file with start positions
+      seedtime       =  1,                                ! = 1 seed only for specific times
+                                                          ! = 2 seed using file with start positions
 
       ! when seedtime = 1
-      tst1           = 1,				       ! seed only between tst1 and tst2
+      tst1           = 1,                                 ! seed only between tst1 and tst2
       tst2           = 1,
 
       ! when seedtime = 2
-      timefile       = '',             ! name of seed file
+      timefile       = '',                                ! name of seed file
 /
 
 &INIT_TRACERS
-      l_tracers = .FALSE.               ! Should we evaluate tracers along the trajectories?
+      l_tracers = .FALSE.                                 ! Should we evaluate tracers along the trajectories?
 
       ! Tracer name (description)
       ! tracername = 'To','S','sigma0'
@@ -170,41 +174,43 @@
 &INIT_TRACERS_SEEDING
       ! minimum and maximum value for seeding
       ! same order as in tracername
-      !tracer0min = 2, 34.9,
-      !tracer0max = 4, 35.0,
+      ! tracer0min = 2, 34.9,
+      ! tracer0max = 4, 35.0,
 /
 
 &INIT_KILLZONES  ! Kill zones are either simplified or off so this doesn't do anything
-      timax = 75000 ! time limit for traj [days]
+      timax = 365                                         ! time limit for traj [days]
 
-      exitType = 0
+      exitType = 1                                        ! CK: this should be adapted to create exit zones for bickley
       ! If exitType = 1: killing zone defined by a box
       ! IMPORTANT -> The maximum number of boxes than can be defined are 10
       ! ienw,iene are western and eastern i indices of killzone
       ! jens,jenn are southern and northern j indices of killzone
-      ! ienw =   0,  500,
-      ! iene = 100, 1000,
-      ! jens = 200,  450,
-      ! jenn = 300,  470,
+      ! ienw =   0,  500,                                 ! west indices of killzones
+      ! iene = 100, 1000,                                 ! east indices of killzones
+      ! jens = 200,  450,                                 ! south indices of killzones
+      ! jenn = 300,  470,                                 ! north indices of killzones
       ! sets up two killzones, the first i = [0,100], j = [200,300]
       ! the other i = [500,1000], j = [450,470]
-      ! ienw           =  220, 220,	       ! west indices of killzones
-      ! iene           =  310, 310,   	     ! east indices of killzones
-      ! jens           =  95, 215,         ! south indices of killzones
-      ! jenn           =  95, 215,         ! north indices of killzones
+      ienw           =  0, 479,                       ! west indices of killzones
+      iene           =  0, 479,                       ! east indices of killzones
+      jens           =  0, 0,                         ! south indices of killzones
+      jenn           =  479, 479,                     ! north indices of killzones
 
       ! If exitType = 2: killing zone defined by tracer value
       ! Tracerchoice defines which tracer is used for the killing zone
       ! it could be different
-      !tracerchoice = 1, 2
-      !tracere      = 25, 35
-      !maxormin     =  1, -1
+      ! tracerchoice = 1, 2
+      ! tracere      = 25, 35
+      ! maxormin     =  1, -1
       ! This set up defines a killing zone by the 25C isotherm (maximum)
       ! and the 35psu isohaline (minimum)
 
 /
 
 &INIT_POSTPROCESS
+      l_psi = .FALSE.          ! Compute stream Functions
+      dirpsi = -1,-1,-1,-1,-1  ! Direction of integration
 
 /
 
