@@ -252,24 +252,29 @@ if __name__ == '__main__':
         # f_filename = "%s_d%03d.nc" % (base_fname, ti, )
         f_filename = "%s_%s.nc" % (base_fname, tx0_dtime_string,)
         fs_nc_file = Dataset(os.path.join(outdir, f_filename), mode='w', format='NETCDF4_CLASSIC')
-        fs_nc_xdim = fs_nc_file.createDimension('xdim', fX_nc_len)
-        fs_nc_ydim = fs_nc_file.createDimension('ydim', fY_nc_len)
-        fs_nc_zdim = fs_nc_file.createDimension('zdim', (1 if not is3D else fZ_nc_len))
-        fs_nc_tdim = fs_nc_file.createDimension('tdim', 1)
-        fs_nc_xvar = fs_nc_file.createVariable(xvar, np.float32, ('xdim',), fill_value=np.nan)
-        fs_nc_yvar = fs_nc_file.createVariable(yvar, np.float32, ('ydim',), fill_value=np.nan)
-        fs_nc_zvar = fs_nc_file.createVariable('z' if not is3D else zvar, np.float32, ('zdim',), fill_value=np.nan)
-        fs_nc_tvar = fs_nc_file.createVariable(tvar, np.float64, ('tdim',))
+        fs_nc_xdim = fs_nc_file.createDimension('x', fX_nc_len)
+        fs_nc_ydim = fs_nc_file.createDimension('y', fY_nc_len)
+        fs_nc_zdim = fs_nc_file.createDimension('z', (1 if not is3D else fZ_nc_len))
+        fs_nc_tdim = fs_nc_file.createDimension('time', None)
+        fs_nc_xvar = fs_nc_file.createVariable(xvar, np.float32, ('x',), fill_value=np.nan)
+        fs_nc_yvar = fs_nc_file.createVariable(yvar, np.float32, ('y',), fill_value=np.nan)
+        fs_nc_zvar = fs_nc_file.createVariable('z' if not is3D else zvar, np.float32, ('z',), fill_value=np.nan)
+        # fs_nc_tvar = fs_nc_file.createVariable(tvar, np.float64, ('time',))
+        fs_nc_tvar = fs_nc_file.createVariable('time', np.float64, ('time',))
         fs_nc_file.title = "field-%s-%s" % (("3D" if is3D else "2D"), Fvar_new.upper())
         fs_nc_file.subtitle = "1d-daily"
         fs_nc_xvar.units = "arcdegree_eastwards" if polar_coords else "metres"
         fs_nc_xvar.long_name = "longitude" if polar_coords else "lateral semi-major axis"
+        fs_nc_xvar.standard_name = "projection_x_coordinate"
         fs_nc_yvar.units = "arcdegree_northwards" if polar_coords else "metres"
         fs_nc_yvar.long_name = "latitude" if polar_coords else "lateral semi-minor axis"
+        fs_nc_yvar.standard_name = "projection_y_coordinate"
         fs_nc_zvar.units = "metres"
-        fs_nc_zvar.long_name = "vertical depth"
+        fs_nc_zvar.long_name = "vertical_depth"
+        fs_nc_zvar.standard_name = "depth"
         fs_nc_tvar.units = time_unit_out
         fs_nc_tvar.long_name = "time"
+        fs_nc_tvar.standard_name="time"
         fs_nc_tvar.calendar = 'gregorian'
         if fX_nc is not None:
             fs_nc_xvar[:] = fX_nc
@@ -277,7 +282,7 @@ if __name__ == '__main__':
             fs_nc_yvar[:] = fY_nc
         if fZ_nc is not None and is3D:
             fs_nc_zvar[:] = [.0, ] if not is3D else fZ_nc
-        fs_nc_fval = fs_nc_file.createVariable(Fvar_new, np.float32, ('tdim', 'zdim', 'ydim', 'xdim'), fill_value=np.nan)
+        fs_nc_fval = fs_nc_file.createVariable(Fvar_new, np.float32, ('time', 'z', 'y', 'x'), fill_value=np.nan)
 
         # print(fF0.attrs)
         # if fF0.units is not None:

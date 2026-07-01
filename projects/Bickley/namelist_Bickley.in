@@ -59,7 +59,7 @@
      ! each timestep covers 8784 minutes (8784 => 146.4 days), 
      ! with compute iterations each minute, i.e. 720 steps within 12 hours
      ngcm_step      = 8784,                               ! time between two time levels
-                                                          ! if ncgcm_unit = 5, then ngcm_step = 3 means 3 months
+                                                          ! if ncgcm_unit = 2, then ngcm_step = 8764 means 8764 minutes
      ngcm_unit      = 2,                                  ! units of ngcm
                                                           !
      iter           = 8784,                                ! number of subcycles between time levels stopped
@@ -97,7 +97,7 @@
                            ! 4 = write all the time steps
                            ! 5 = write only start and end positions
 
-     outDataDir    = 'Bickley_output',
+     outDataDir    = 'Bickley_output/',
      outDataFile   = '',
 
      timeformat    = 0     ! Format of the time array
